@@ -137,7 +137,10 @@ export const metadata: Metadata = {
   verification: {
     google: "rFOt_n-IDumlpzicrWEfpl9ctFdZW62a2IkNIanTBaM",
     other: {
-      "naver-site-verification": "d983fee3f0b7db68efd9a65aa2ebd48490c11d92",
+      "naver-site-verification": [
+        "63ae4ed041f48c33986c05e1378630dfd046d9fa",
+        "d983fee3f0b7db68efd9a65aa2ebd48490c11d92",
+      ],
     },
   },
 };
