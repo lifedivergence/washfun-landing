@@ -69,8 +69,10 @@ const stopList = (stops: Stop[]) =>
 export type Gradient = {
   path: string;
   name: string;
-  /** CSS 그라디언트에 그대로 넣는 색 지점. 예: "#1C74BC 0%, #3397D7 100%" */
+  /** CSS 그라디언트에 그대로 넣는 색 지점. 예: "#0964D7 0%, #2194FB 100%" */
   stops: string;
+  /** 정해진 각도. 없으면 쓰는 곳에서 방향을 고른다. */
+  angle: number | null;
   /** 색 지점이 가리키는 팔레트 이름과 위치 */
   refs: string[];
   description: string | null;
@@ -83,6 +85,7 @@ export function gradients(): Gradient[] {
       path: `gradient.${name}`,
       name,
       stops: stopList(stops),
+      angle: (leaf as Leaf & { $angle?: number }).$angle ?? null,
       refs: stops.map(
         (stop) => `${stop.color.replace(/^\{color\.palette\.|\}$/g, "")} ${Math.round(stop.position * 10000) / 100}%`,
       ),

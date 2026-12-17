@@ -50,7 +50,8 @@ const config: Config = {
         black: tokenColors.fg.neutral,
         color: "white",
         day: "linear-gradient(180deg, #F5F9FF 0%, #EFF6FF 100%)",
-        primary2: tokenColors.bg["brand-solid"],
+        // 새 브랜드 색(#0964D7)을 사이트에 적용할 때 tokenColors.bg["brand-solid"]로 되돌린다.
+        primary2: "#1C74BC",
   
         secondaryDefault: tokenColors.fg["neutral-muted"],
         secondaryForeground: "#F9F9FA",

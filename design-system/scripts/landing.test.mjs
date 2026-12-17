@@ -7,7 +7,7 @@ const loadConfig = require("tailwindcss/loadConfig");
 const { colors, fontSize } = resolveConfig(loadConfig(new URL("../../tailwind.config.ts", import.meta.url).pathname)).theme;
 
 test("토큰 색이 들어온다", () => {
-  assert.equal(colors.bg["brand-solid"], "#1C74BC");
+  assert.equal(colors.bg["brand-solid"], "#0964D7");
   assert.equal(colors.fg.neutral, "#15171A");
   assert.deepEqual(fontSize.t5, ["16px", { lineHeight: "1.5" }]);
 });

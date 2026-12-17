@@ -56,11 +56,12 @@ export function toTailwindPreset(tree, env) {
     fontSize[name] = [size, { lineHeight: String(leading[name]) }];
   }
 
-  // 그라디언트 토큰은 색 지점만 정한다. 방향은 쓰는 쪽이 고르도록 세로(기본)와 가로(-x) 두 가지를 낸다.
+  // 각도($angle)가 정해진 그라디언트는 그 각도로만 낸다. 없으면 쓰는 쪽이 고르도록 세로(기본)와 가로(-x) 두 가지를 낸다.
   const backgroundImage = {};
   for (const [name, stops] of Object.entries(group(tree, "gradient"))) {
-    backgroundImage[`gradient-${name}`] = `linear-gradient(180deg, ${stopList(stops)})`;
-    backgroundImage[`gradient-${name}-x`] = `linear-gradient(90deg, ${stopList(stops)})`;
+    const angle = tree.gradient[name].$angle;
+    backgroundImage[`gradient-${name}`] = `linear-gradient(${angle ?? 180}deg, ${stopList(stops)})`;
+    if (angle === undefined) backgroundImage[`gradient-${name}-x`] = `linear-gradient(90deg, ${stopList(stops)})`;
   }
 
   const iconSize = Object.fromEntries(
@@ -144,11 +145,17 @@ export function toTsObject(tree, env) {
       duration: group(tree, "motion.duration", camel, milliseconds),
       easing: group(tree, "motion.easing", camel, bezier),
     },
-    // react-native-linear-gradient 의 colors / locations 에 그대로 넣는 모양.
-    gradient: group(tree, "gradient", camel, (stops) => ({
-      colors: stops.map((stop) => stop.color),
-      locations: stops.map((stop) => stop.position),
-    })),
+    // react-native-linear-gradient 의 colors / locations 에 그대로 넣는 모양. 각도가 정해진 것은 angle 도 낸다(useAngle 과 함께 쓴다).
+    gradient: Object.fromEntries(
+      Object.entries(group(tree, "gradient")).map(([name, stops]) => [
+        camel(name),
+        {
+          colors: stops.map((stop) => stop.color),
+          locations: stops.map((stop) => stop.position),
+          ...(tree.gradient[name].$angle === undefined ? {} : { angle: tree.gradient[name].$angle }),
+        },
+      ]),
+    ),
   };
   return `${header(tree)}export const tokens = ${serialize(tokens, 0)} as const;\n`;
 }

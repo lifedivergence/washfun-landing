@@ -1,4 +1,4 @@
-// Generated from washfun design tokens v0.6.0. Do not edit. Run sync-tokens to update.
+// Generated from washfun design tokens v0.7.0. Do not edit. Run sync-tokens to update.
 module.exports = {
   "theme": {
     "extend": {
@@ -15,16 +15,23 @@ module.exports = {
           "gray-800": "#6B7280",
           "gray-900": "#2A2A2A",
           "gray-1000": "#15171A",
-          "blue-100": "#F3F8FC",
-          "blue-200": "#CCE5F5",
-          "blue-300": "#99CBEB",
-          "blue-400": "#66B1E1",
-          "blue-500": "#3397D7",
-          "blue-600": "#1C74BC",
-          "blue-700": "#165D96",
-          "blue-800": "#114671",
-          "blue-900": "#0B2E4B",
-          "blue-1000": "#061726",
+          "blue-100": "#F0F7FF",
+          "blue-200": "#CFE5FE",
+          "blue-300": "#A3CFFD",
+          "blue-400": "#64B3FC",
+          "blue-500": "#2194FB",
+          "blue-600": "#0964D7",
+          "blue-700": "#105CC6",
+          "blue-800": "#063F88",
+          "blue-900": "#042A5C",
+          "blue-1000": "#02152E",
+          "sky-100": "#E9F5FF",
+          "sky-200": "#DAEFFF",
+          "sky-300": "#D4EBFF",
+          "sky-400": "#A7DFFF",
+          "sky-500": "#5CD6FC",
+          "sky-600": "#2074FD",
+          "navy-900": "#18264F",
           "red-100": "#FFE5E5",
           "red-200": "#FFBFBF",
           "red-300": "#FF9999",
@@ -76,7 +83,8 @@ module.exports = {
           "neutral-subtle": "#6B7280",
           "placeholder": "#6B7280",
           "disabled": "#B1B1B1",
-          "brand": "#1C74BC",
+          "brand": "#0964D7",
+          "logo": "#0964D7",
           "on-brand-solid": "#FFFFFF",
           "on-warning-solid": "#15171A",
           "critical": "#CC0000",
@@ -90,9 +98,10 @@ module.exports = {
           "layer-floating": "#FFFFFF",
           "neutral-weak": "#F3F4F5",
           "disabled": "#F3F4F5",
-          "brand-solid": "#1C74BC",
-          "brand-solid-pressed": "#165D96",
-          "brand-weak": "#F3F8FC",
+          "brand-solid": "#0964D7",
+          "brand-solid-hover": "#105CC6",
+          "brand-solid-pressed": "#18264F",
+          "brand-weak": "#F0F7FF",
           "overlay-weak": "#00000080",
           "overlay": "#000000B3",
           "overlay-strong": "#000000D9",
@@ -109,7 +118,7 @@ module.exports = {
           "neutral": "#7E7E7E",
           "neutral-weak": "#E1E3E6",
           "neutral-muted": "#E7E7E7",
-          "brand-solid": "#1C74BC"
+          "brand-solid": "#0964D7"
         }
       },
       "spacing": {
@@ -207,10 +216,9 @@ module.exports = {
         "s3": "0 30px 80px rgba(21,23,26,0.35)"
       },
       "backgroundImage": {
-        "gradient-glow-brand": "linear-gradient(180deg, #F9F9FA 0%, #CCE5F5 100%)",
-        "gradient-glow-brand-x": "linear-gradient(90deg, #F9F9FA 0%, #CCE5F5 100%)",
-        "gradient-highlight-brand": "linear-gradient(180deg, #1C74BC 0%, #3397D7 100%)",
-        "gradient-highlight-brand-x": "linear-gradient(90deg, #1C74BC 0%, #3397D7 100%)",
+        "gradient-glow-brand": "linear-gradient(180deg, #A7DFFF 0%, #DAEFFF 33.33%, #E9F5FF 66.67%, #D4EBFF 100%)",
+        "gradient-glow-brand-x": "linear-gradient(90deg, #A7DFFF 0%, #DAEFFF 33.33%, #E9F5FF 66.67%, #D4EBFF 100%)",
+        "gradient-highlight-brand": "linear-gradient(210deg, #5CD6FC 0%, #2074FD 100%)",
         "gradient-fade-layer": "linear-gradient(180deg, #FFFFFF00 0%, #FFFFFFD9 60%, #FFFFFF 100%)",
         "gradient-fade-layer-x": "linear-gradient(90deg, #FFFFFF00 0%, #FFFFFFD9 60%, #FFFFFF 100%)",
         "gradient-shimmer-neutral": "linear-gradient(180deg, #FFFFFF00 0%, #FFFFFFAB 46%, #FFFFFFAB 54%, #FFFFFF00 100%)",

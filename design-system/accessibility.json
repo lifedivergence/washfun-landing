@@ -72,6 +72,12 @@
     },
     {
       "fg": "color.fg.on-brand-solid",
+      "bg": "color.bg.brand-solid-hover",
+      "kind": "text",
+      "use": "마우스를 올린 주요 버튼"
+    },
+    {
+      "fg": "color.fg.on-brand-solid",
       "bg": "color.bg.brand-solid-pressed",
       "kind": "text",
       "use": "눌린 주요 버튼"
@@ -153,6 +159,12 @@
       "bg": "color.bg.layer-default",
       "kind": "graphic",
       "use": "입력 칸 외곽선"
+    },
+    {
+      "fg": "color.fg.logo",
+      "bg": "color.bg.layer-default",
+      "kind": "graphic",
+      "use": "로고"
     },
     {
       "fg": "color.stroke.brand-solid",
