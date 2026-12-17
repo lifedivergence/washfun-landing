@@ -15,7 +15,7 @@
 | 팔레트 | 쓸 수 있는 색의 목록 | `color.palette.blue-600` |
 | 역할 | 그 색을 어디에 쓰는지 | `color.bg.brand-solid` |
 
-**제품 코드는 역할 토큰만 쓴다.** 팔레트 토큰과 색 값(`#1C74BC`)을 직접 쓰지 않는다. 역할로 표현할 수 없는 예외에만 팔레트를 쓴다.
+**제품 코드는 역할 토큰만 쓴다.** 팔레트 토큰과 색 값(`#0964D7`)을 직접 쓰지 않는다. 역할로 표현할 수 없는 예외에만 팔레트를 쓴다.
 
 역할로 부르면 대표 색을 바꿀 때 `color.bg.brand-solid` 한 곳만 고치면 되고, 값이 같아도 뜻이 다른 색을 따로 바꿀 수 있다.
 
@@ -45,10 +45,12 @@
 - 기본 글자는 `fg.neutral`, 보조 글자는 `fg.neutral-muted`, 캡션은 `fg.neutral-subtle`.
 - 화면 바닥은 `bg.layer-basement`, 그 위 카드·패널은 `bg.layer-default`, 모달·시트는 `bg.layer-floating`.
 - 확인 창과 바텀 시트 뒤는 `bg.overlay`(70%)로 화면 전체를 어둡게 덮는다. 뒤의 내용을 보면서 고르는 창은 `bg.overlay-weak`(50%), 뒤가 복잡하거나 창에만 집중해야 하면 `bg.overlay-strong`(85%). 다른 투명도는 만들지 않는다. 토스트·툴팁·드롭다운 뒤는 어둡게 하지 않는다. 창이 겹쳐도 어두운 면은 한 겹만 둔다.
-- 주요 버튼은 `bg.brand-solid` 위에 `fg.on-brand-solid`. 색 면 위의 글자는 항상 `fg.on-*`을 쓴다.
+- 로고는 `fg.logo`를 쓴다. 지금은 버튼·강조 글자·선택 테두리의 `brand`와 같은 `#0964D7`이지만, 나중에 따로 바꿀 수 있게 이름을 나눠 둔다. 앱 아이콘은 단색이 아니라 그라데이션 배경에 흰 로고를 쓴다.
+- 주요 버튼은 `bg.brand-solid` 위에 `fg.on-brand-solid`. 마우스를 올리면 `bg.brand-solid-hover`, 누르고 있으면 `bg.brand-solid-pressed`. 색 면 위의 글자는 항상 `fg.on-*`을 쓴다.
 - 입력 칸의 외곽선은 `stroke.neutral`(배경과 3:1 이상). 카드·외곽선 버튼처럼 꾸미는 선은 `stroke.neutral-weak`, 영역을 나누는 구분선은 `stroke.neutral-muted`.
 - 간격은 `dimension.x1`(4px) 단위만 쓴다.
-- 그라디언트 토큰은 색 지점만 정한다. 방향은 쓰는 곳에서 고른다(Tailwind는 `bg-gradient-glow-brand`가 세로, `-x`를 붙이면 가로).
+- 브랜드 그라데이션은 `gradient.highlight-brand`(210°), 밝은 섹션 배경은 `gradient.glow-brand`를 쓴다. `highlight-brand` 위에는 글자를 올리지 않는다. `glow-brand` 위의 글자는 `fg.neutral`만 쓴다(시작 색 `#A7DFFF`에서 보조 글자 3.37:1, 대표 색 글자 3.84:1로 기준에 못 미친다).
+- 각도가 정해진 그라디언트(`highlight-brand`)는 그 각도로만 쓴다. 나머지는 색 지점만 정하고 방향은 쓰는 곳에서 고른다(Tailwind는 `bg-gradient-glow-brand`가 세로, `-x`를 붙이면 가로).
 
 ## 아이콘
 
@@ -159,7 +161,7 @@ node sync-tokens.mjs --format ts --env app --out src/assets/styles/tokens.ts
 ## 토큰
 
 <!-- tokens:start -->
-버전 0.6.0
+버전 0.7.0
 
 ### 역할 색
 
@@ -170,7 +172,8 @@ node sync-tokens.mjs --format ts --env app --out src/assets/styles/tokens.ts
 | `color.fg.neutral-subtle` | `color.palette.gray-800` | `#6B7280` | 캡션·설명 |
 | `color.fg.placeholder` | `color.palette.gray-800` | `#6B7280` | 입력 안내 글자 |
 | `color.fg.disabled` | `color.palette.gray-600` | `#B1B1B1` | 비활성 글자 |
-| `color.fg.brand` | `color.palette.blue-600` | `#1C74BC` | 강조 글자·링크 |
+| `color.fg.brand` | `color.palette.blue-600` | `#0964D7` | 강조 글자·링크 |
+| `color.fg.logo` | `color.palette.blue-600` | `#0964D7` | 로고와 로고가 놓이는 시작 화면 면 |
 | `color.fg.on-brand-solid` | `color.palette.static-white` | `#FFFFFF` | 대표 색과 오류·성공·안내 강조 면 위의 글자 |
 | `color.fg.on-warning-solid` | `color.palette.gray-1000` | `#15171A` | 경고 강조 면 위의 글자 |
 | `color.fg.critical` | `color.palette.red-800` | `#CC0000` | 오류 글자 |
@@ -182,9 +185,10 @@ node sync-tokens.mjs --format ts --env app --out src/assets/styles/tokens.ts
 | `color.bg.layer-floating` | `color.palette.gray-00` | `#FFFFFF` | 모달·시트 |
 | `color.bg.neutral-weak` | `color.palette.gray-200` | `#F3F4F5` | 회색 면(칩·입력 배경) |
 | `color.bg.disabled` | `color.palette.gray-200` | `#F3F4F5` | 비활성 면 |
-| `color.bg.brand-solid` | `color.palette.blue-600` | `#1C74BC` | 주요 버튼·강조 면 |
-| `color.bg.brand-solid-pressed` | `color.palette.blue-700` | `#165D96` | 눌린 주요 버튼 |
-| `color.bg.brand-weak` | `color.palette.blue-100` | `#F3F8FC` | 선택된 카드·칩 배경 |
+| `color.bg.brand-solid` | `color.palette.blue-600` | `#0964D7` | 주요 버튼·강조 면 |
+| `color.bg.brand-solid-hover` | `color.palette.blue-700` | `#105CC6` | 마우스를 올린 주요 버튼 |
+| `color.bg.brand-solid-pressed` | `color.palette.navy-900` | `#18264F` | 누르고 있는 주요 버튼 |
+| `color.bg.brand-weak` | `color.palette.blue-100` | `#F0F7FF` | 선택된 카드·칩 배경 |
 | `color.bg.overlay-weak` | `color.palette.static-black-alpha-500` | `#00000080` | 모달 뒤 옅게. 뒤의 내용이 보여야 할 때 |
 | `color.bg.overlay` | `color.palette.static-black-alpha-700` | `#000000B3` | 모달 뒤 어둡게. 기본 |
 | `color.bg.overlay-strong` | `color.palette.static-black-alpha-900` | `#000000D9` | 모달 뒤 진하게. 뒤가 복잡하거나 창에만 집중해야 할 때 |
@@ -199,7 +203,7 @@ node sync-tokens.mjs --format ts --env app --out src/assets/styles/tokens.ts
 | `color.stroke.neutral` | `color.palette.gray-700` | `#7E7E7E` | 입력 칸 외곽선 |
 | `color.stroke.neutral-weak` | `color.palette.gray-400` | `#E1E3E6` | 카드·버튼 외곽선(꾸미는 선) |
 | `color.stroke.neutral-muted` | `color.palette.gray-300` | `#E7E7E7` | 구분선 |
-| `color.stroke.brand-solid` | `color.palette.blue-600` | `#1C74BC` | 선택 테두리 |
+| `color.stroke.brand-solid` | `color.palette.blue-600` | `#0964D7` | 선택 테두리 |
 
 ### 팔레트
 
@@ -216,16 +220,23 @@ node sync-tokens.mjs --format ts --env app --out src/assets/styles/tokens.ts
 | `color.palette.gray-800` | `#6B7280` |
 | `color.palette.gray-900` | `#2A2A2A` |
 | `color.palette.gray-1000` | `#15171A` |
-| `color.palette.blue-100` | `#F3F8FC` |
-| `color.palette.blue-200` | `#CCE5F5` |
-| `color.palette.blue-300` | `#99CBEB` |
-| `color.palette.blue-400` | `#66B1E1` |
-| `color.palette.blue-500` | `#3397D7` |
-| `color.palette.blue-600` | `#1C74BC` |
-| `color.palette.blue-700` | `#165D96` |
-| `color.palette.blue-800` | `#114671` |
-| `color.palette.blue-900` | `#0B2E4B` |
-| `color.palette.blue-1000` | `#061726` |
+| `color.palette.blue-100` | `#F0F7FF` |
+| `color.palette.blue-200` | `#CFE5FE` |
+| `color.palette.blue-300` | `#A3CFFD` |
+| `color.palette.blue-400` | `#64B3FC` |
+| `color.palette.blue-500` | `#2194FB` |
+| `color.palette.blue-600` | `#0964D7` |
+| `color.palette.blue-700` | `#105CC6` |
+| `color.palette.blue-800` | `#063F88` |
+| `color.palette.blue-900` | `#042A5C` |
+| `color.palette.blue-1000` | `#02152E` |
+| `color.palette.sky-100` | `#E9F5FF` |
+| `color.palette.sky-200` | `#DAEFFF` |
+| `color.palette.sky-300` | `#D4EBFF` |
+| `color.palette.sky-400` | `#A7DFFF` |
+| `color.palette.sky-500` | `#5CD6FC` |
+| `color.palette.sky-600` | `#2074FD` |
+| `color.palette.navy-900` | `#18264F` |
 | `color.palette.red-100` | `#FFE5E5` |
 | `color.palette.red-200` | `#FFBFBF` |
 | `color.palette.red-300` | `#FF9999` |
@@ -310,8 +321,8 @@ node sync-tokens.mjs --format ts --env app --out src/assets/styles/tokens.ts
 
 | 이름 | 값 |
 | --- | --- |
-| `gradient.glow-brand` | #F9F9FA 0%, #CCE5F5 100% |
-| `gradient.highlight-brand` | #1C74BC 0%, #3397D7 100% |
+| `gradient.glow-brand` | #A7DFFF 0%, #DAEFFF 33.33%, #E9F5FF 66.67%, #D4EBFF 100% |
+| `gradient.highlight-brand` | 210deg, #5CD6FC 0%, #2074FD 100% |
 | `gradient.fade-layer` | #FFFFFF00 0%, #FFFFFFD9 60%, #FFFFFF 100% |
 | `gradient.shimmer-neutral` | #FFFFFF00 0%, #FFFFFFAB 46%, #FFFFFFAB 54%, #FFFFFF00 100% |
 

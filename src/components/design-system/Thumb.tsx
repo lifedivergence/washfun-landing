@@ -83,7 +83,7 @@ export default function Thumb({ name, large = false }: { name: string; large?: b
       <div className={frame} style={{ backgroundImage: `linear-gradient(180deg, ${glow?.stops})` }}>
         <span
           className="block size-[112px] rounded-full"
-          style={{ backgroundImage: `linear-gradient(135deg, ${highlight?.stops})` }}
+          style={{ backgroundImage: `linear-gradient(${highlight?.angle ?? 135}deg, ${highlight?.stops})` }}
         />
       </div>
     );

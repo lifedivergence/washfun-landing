@@ -62,7 +62,8 @@
   ],
   "states": [
     { "name": "default", "change": "변형의 기본 색." },
-    { "name": "pressed", "change": "누르는 동안 면이 한 단계 진해집니다. primary는 bg.brand-solid-pressed, secondary는 stroke.neutral-weak, outline은 bg.neutral-weak, ghost는 bg.brand-weak.", "tokens": ["color.bg.brand-solid-pressed", "color.stroke.neutral-weak", "color.bg.neutral-weak", "color.bg.brand-weak"] },
+    { "name": "hover", "change": "웹에서 마우스를 올리면 primary의 면이 bg.brand-solid-hover로 바뀝니다. 앱과 키오스크에는 없습니다.", "tokens": ["color.bg.brand-solid-hover"] },
+    { "name": "pressed", "change": "누르는 동안 면이 진해집니다. primary는 bg.brand-solid-pressed, secondary는 stroke.neutral-weak, outline은 bg.neutral-weak, ghost는 bg.brand-weak.", "tokens": ["color.bg.brand-solid-pressed", "color.stroke.neutral-weak", "color.bg.neutral-weak", "color.bg.brand-weak"] },
     { "name": "focus", "change": "웹에서 키보드로 초점이 오면 2px 테두리를 면에서 2px 띄워 그립니다. 마우스로 누를 때는 그리지 않습니다.", "tokens": ["color.stroke.brand-solid"] },
     { "name": "disabled", "change": "어느 변형이든 면은 bg.disabled, 글자는 fg.disabled. 누를 수 없고 테두리는 없앱니다. 투명도로 흐리게 하지 않습니다.", "tokens": ["color.bg.disabled", "color.fg.disabled"] },
     { "name": "loading", "change": "색은 그대로 두고 레이블 자리에 도는 표시를 보여 줍니다. 폭은 변하지 않고, 다시 눌러도 실행되지 않습니다." }

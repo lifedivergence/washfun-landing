@@ -17,7 +17,7 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "childre
 
 // 색은 모두 역할 토큰. 눌린 색은 변형마다 정해 둔다.
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-bg-brand-solid text-fg-on-brand-solid active:bg-bg-brand-solid-pressed",
+  primary: "bg-bg-brand-solid text-fg-on-brand-solid hover:bg-bg-brand-solid-hover active:bg-bg-brand-solid-pressed",
   secondary: "bg-bg-neutral-weak text-fg-neutral active:bg-stroke-neutral-weak",
   outline: "border border-stroke-neutral-weak bg-bg-layer-default text-fg-neutral active:bg-bg-neutral-weak",
   ghost: "text-fg-brand active:bg-bg-brand-weak",

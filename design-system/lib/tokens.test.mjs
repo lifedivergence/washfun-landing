@@ -8,10 +8,15 @@ const flat = flattenTokens(tree);
 const get = (p) => flat.find((t) => t.path === p);
 
 test("version 필드가 있다", () => assert.match(tree.version, /^\d+\.\d+\.\d+$/));
-test("대표 색은 #1C74BC", () => {
-  assert.equal(resolved.color.palette["blue-600"].$value, "#1C74BC");
-  assert.equal(resolved.color.bg["brand-solid"].$value, "#1C74BC");
-  assert.equal(resolved.color.fg.brand.$value, "#1C74BC");
+test("대표 색은 #0964D7", () => {
+  assert.equal(resolved.color.palette["blue-600"].$value, "#0964D7");
+  assert.equal(resolved.color.bg["brand-solid"].$value, "#0964D7");
+  assert.equal(resolved.color.fg.brand.$value, "#0964D7");
+});
+
+test("로고 색은 첨부 로고 파일과 같은 #0964D7 이다", () => {
+  assert.equal(resolved.color.palette["blue-500"].$value, "#2194FB");
+  assert.equal(resolved.color.fg.logo.$value, "#0964D7");
 });
 test("앱 기준 값", () => {
   assert.equal(resolved.color.fg.neutral.$value, "#15171A");
@@ -38,7 +43,7 @@ test("역할 색은 모두 팔레트를 참조한다", () => {
 });
 test("팔레트 단계 이름은 SEED 규칙", () => {
   for (const t of flat.filter((t) => t.path.startsWith("color.palette.")))
-    assert.match(t.path, /^color\.palette\.(gray-(00|[1-9]00|1000)|(blue|red|yellow|green|azure)-([1-9]00|1000)|static-[a-z0-9-]+)$/);
+    assert.match(t.path, /^color\.palette\.(gray-(00|[1-9]00|1000)|(blue|red|yellow|green|azure|sky|navy)-([1-9]00|1000)|static-[a-z0-9-]+)$/);
 });
 test("환경 세 벌이 같은 이름을 갖는다", () => {
   const keys = (e) => flat.filter((t) => t.path.startsWith(`env.${e}.`)).map((t) => t.path.replace(`env.${e}.`, "")).sort();
@@ -61,10 +66,19 @@ test("순환 참조도 오류", () => {
 test("그라디언트의 색 지점은 팔레트를 참조하고 실제 색으로 풀린다", () => {
   for (const stop of tree.gradient["highlight-brand"].$value) assert.match(stop.color, /^\{color\.palette\./);
   assert.deepEqual(resolved.gradient["highlight-brand"].$value, [
-    { color: "#1C74BC", position: 0 },
-    { color: "#3397D7", position: 1 },
+    { color: "#5CD6FC", position: 0 },
+    { color: "#2074FD", position: 1 },
   ]);
-  assert.equal(get("gradient.highlight-brand").value, "#1C74BC 0%, #3397D7 100%");
+  assert.equal(get("gradient.highlight-brand").value, "210deg, #5CD6FC 0%, #2074FD 100%");
+});
+test("밝은 섹션 배경은 네 지점으로 나뉘고 방향을 정하지 않는다", () => {
+  assert.equal(get("gradient.glow-brand").value, "#A7DFFF 0%, #DAEFFF 33.33%, #E9F5FF 66.67%, #D4EBFF 100%");
+  assert.equal(tree.gradient["glow-brand"].$angle, undefined);
+});
+test("버튼 색은 기본·마우스 올림·누름 세 단계", () => {
+  assert.equal(resolved.color.bg["brand-solid"].$value, "#0964D7");
+  assert.equal(resolved.color.bg["brand-solid-hover"].$value, "#105CC6");
+  assert.equal(resolved.color.bg["brand-solid-pressed"].$value, "#18264F");
 });
 test("그라디언트 색 지점의 깨진 참조도 경로를 담은 오류", () => {
   const bad = structuredClone(tree);
@@ -87,7 +101,7 @@ test("입력 칸 외곽선은 꾸미는 선과 따로 두고 3:1 을 지킨다",
   assert.equal(resolved.color.stroke["neutral-weak"].$value, "#E1E3E6");
 });
 test("옅은 대표 색 면은 그 위의 대표 색 글자가 읽히는 밝기다", () =>
-  assert.equal(resolved.color.bg["brand-weak"].$value, "#F3F8FC"));
+  assert.equal(resolved.color.bg["brand-weak"].$value, "#F0F7FF"));
 test("움직임 시간은 다섯 단계이고 뒤로 갈수록 길다", () => {
   const durations = flat.filter((t) => t.path.startsWith("motion.duration.")).map((t) => parseInt(t.value, 10));
   assert.deepEqual(durations, [100, 150, 200, 300, 500]);
